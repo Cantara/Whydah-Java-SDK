@@ -69,6 +69,110 @@ units:
   audience: [developer, agent]
   validated: "2026-03-15"
   triggers: [CRM, statistics, extensions, extra capabilities, Valuereporter]
+
+# Skills (kind: skill, KCP SPEC §4.3a — added v0.26): topic-specific reference skills under
+# .claude/skills/, gated on intent/audience/scope like any other unit.
+- id: backoff-retry-strategies-skill
+  path: .claude/skills/whydah-sdk-backoff-retry-strategies/SKILL.md
+  kind: skill
+  intent: "How does session renewal retry after STS errors? The util.backoff package (BackOff,
+    FixedBackOff, ExponentialBackOff, JitteryExponentialBackOff) layered on top of Hystrix in
+    DefaultWhydahApplicationSession.renewWAS()."
+  scope: project
+  audience: [developer, agent]
+  validated: "2026-12-11"
+  triggers: [backoff, retry, exponential backoff, renewWAS, session renewal, Hystrix retry]
+- id: constretto-configuration-skill
+  path: .claude/skills/whydah-sdk-constretto-configuration/SKILL.md
+  kind: skill
+  intent: "How do you wire STS/UAS/CRM URLs and app credentials via Constretto property files
+    instead of hardcoded constructor args?"
+  scope: project
+  audience: [developer, agent]
+  validated: "2026-12-11"
+  triggers: [Constretto, ConstrettoConfiguration, properties config, WhydahInternalConstrettoUtils]
+- id: crypto-payload-encryption-skill
+  path: .claude/skills/whydah-sdk-crypto-payload-encryption/SKILL.md
+  kind: skill
+  intent: "How do CryptoUtil/ExchangeableKey encrypt and decrypt STS/UAS payloads, and how does
+    key rotation fall back between old and new keys?"
+  scope: project
+  audience: [developer, agent]
+  validated: "2026-12-11"
+  triggers: [CryptoUtil, ExchangeableKey, decrypt, cryptokey, CommandGetApplicationKey]
+- id: defcon-kill-switch-skill
+  path: .claude/skills/whydah-sdk-defcon-kill-switch/SKILL.md
+  kind: skill
+  intent: "Can DEFCONHandler kill the embedding JVM, and what fires it?"
+  scope: project
+  audience: [developer, agent]
+  validated: "2026-12-11"
+  triggers: [DEFCON, DEFCONHandler, System.exit, kill switch, setMyAppDEFCONLevel]
+- id: internal-uib-commands-skill
+  path: .claude/skills/whydah-sdk-internal-uib-commands-not-public-api/SKILL.md
+  kind: skill
+  intent: "Why are the internal.commands.uib.* classes public but not a supported
+    password-reset/change API?"
+  scope: project
+  audience: [developer, agent]
+  validated: "2026-12-11"
+  triggers: [internal.commands.uib, CommandResetUserPasswordUAS, CommandChangeUserPasswordUsingToken,
+    password reset, not public API]
+- id: knowledge-yaml-signing-skill
+  path: .claude/skills/whydah-sdk-knowledge-yaml-signing/SKILL.md
+  kind: skill
+  intent: "How does this repo's knowledge.yaml get signed, and why must knowledge.yaml.sig
+    never be hand-edited?"
+  scope: project
+  audience: [developer, agent]
+  validated: "2026-12-11"
+  triggers: [knowledge.yaml, signing, sig, sign-kcp, ed25519]
+- id: parallel-api-versions-skill
+  path: .claude/skills/whydah-sdk-parallel-api-versions/SKILL.md
+  kind: skill
+  intent: "Which parallel class (WhydahApplicationSession vs 2 vs 3, WhydahUserSession vs 2,
+    WhydahUtil vs 2) should new code use?"
+  scope: project
+  audience: [developer, agent]
+  validated: "2026-12-11"
+  triggers: [WhydahApplicationSession2, WhydahUserSession2, WhydahUtil2, parallel versions,
+    which class]
+- id: release-and-version-drift-skill
+  path: .claude/skills/whydah-sdk-release-and-version-drift/SKILL.md
+  kind: skill
+  intent: "Why do pom.xml, its scm tag, and knowledge.yaml disagree on version, and how do you
+    find the real current release?"
+  scope: project
+  audience: [developer, agent]
+  validated: "2026-12-11"
+  triggers: [version, release, version drift, pom.xml version, git tags]
+- id: sms-pin-and-notification-flow-skill
+  path: .claude/skills/whydah-sdk-sms-pin-and-notification-flow/SKILL.md
+  kind: skill
+  intent: "How does phone-number/PIN login work end to end, and which SMS-PIN command is which?"
+  scope: project
+  audience: [developer, agent]
+  validated: "2026-12-11"
+  triggers: [SMS PIN, CommandGenerateAndSendSmsPin, CommandSendSmsPin,
+    CommandLogonUserByPhoneNumberPin, phone login]
+- id: ssl-trust-and-application-mode-skill
+  path: .claude/skills/whydah-sdk-ssl-trust-and-application-mode/SKILL.md
+  kind: skill
+  intent: "How do SSLTool and non-PROD ApplicationMode affect the JVM-wide TLS trust and cacerts
+    keystore?"
+  scope: project
+  audience: [developer, agent]
+  validated: "2026-12-11"
+  triggers: [SSLTool, ApplicationMode, TLS, TrustManager, cacerts, HostnameVerifier]
+- id: testing-with-local-simulator-skill
+  path: .claude/skills/whydah-sdk-testing-with-local-simulator/SKILL.md
+  kind: skill
+  intent: "Should a new test fake STS with WhydahSimulator in-process, or skip against a real
+    Whydah via SystemTestUtil.noLocalWhydahRunning()?"
+  scope: project
+  audience: [developer, agent]
+  validated: "2026-12-11"
+  triggers: [WhydahSimulator, SystemTestUtil, noLocalWhydahRunning, port 9998, test isolation]
 relationships:
 - from: app-auth
   to: sso-helper
