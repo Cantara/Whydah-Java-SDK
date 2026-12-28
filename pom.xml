@@ -141,6 +141,14 @@
                 </exclusion>
             </exclusions>
         </dependency>
+        <!-- Optional: only for net.whydah.sso.oidc.HybridIdTokenVerifier (post-quantum hybrid id_tokens).
+             An app that uses that class adds bcprov-jdk18on itself; other apps get nothing new. -->
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcprov-jdk18on</artifactId>
+            <version>1.86</version>
+            <optional>true</optional>
+        </dependency>
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
